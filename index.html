@@ -132,6 +132,37 @@ button.col{font:inherit;color:inherit}
 .login .err{color:#ffd0d5;text-align:left}
 @media(min-width:720px){.login{justify-content:flex-end;align-items:center;padding:64px max(6vw,40px);min-height:100svh}.login-art{right:auto;width:min(58%,640px);background-size:cover;background-position:center 18%;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent);mask-image:linear-gradient(90deg,#000 62%,transparent)}.login::after{display:none}.login-content{margin-top:0;max-width:380px;position:relative}.login h1{font-size:42px}}
 @media(max-width:719px) and (max-height:740px){.login{min-height:740px}.login-content{margin-top:400px}}
+/* responsive: iPad and desktop (phone layout above is unchanged) */
+.blk{min-width:0}
+.pills + .grid,.months + .grid,.warn + .grid{margin-top:18px}
+.blk>.h2:first-child{margin-top:24px}
+@media(min-width:768px){
+  .wrap{max-width:920px}
+  .cover{height:250px}
+  .sheet{margin-top:-34px;padding:30px 32px 128px}
+  h1{font-size:34px}
+  .nav{max-width:920px}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;align-items:start}
+  .grid>.hero{margin-top:18px}
+  .grid>.blk>.h2:first-child,.grid>.blk>.dayhead:first-child{margin-top:18px}
+  .grid>.card,.grid>.blk>.card:first-child{margin-top:18px}
+  .hero{min-height:236px}
+  .hero .big{font-size:48px}
+  .kpi .v{font-size:26px}
+  .cols{height:190px}
+}
+@media(min-width:1100px){
+  body{padding-left:104px}
+  .wrap{max-width:1180px}
+  .cover{height:270px;border-radius:0 0 0 28px}
+  .sheet{padding:34px 40px 64px}
+  .nav{top:0;bottom:0;left:0;transform:none;width:104px;max-width:none;height:100vh;grid-template-columns:1fr;grid-auto-rows:min-content;align-content:center;gap:14px;border-radius:0 26px 26px 0;padding:24px 10px}
+  .nav button{padding:10px 0;border-radius:16px}
+  .nav button.on{background:rgba(255,230,0,.1)}
+  .grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero .cut{width:170px;height:216px}
+}
+@media(min-width:1100px) and (max-height:560px){.nav{align-content:start;overflow-y:auto}}
 </style>
 </head>
 <body>
@@ -280,32 +311,32 @@ function viewUtama(d, m) {
   const jadual = m === d.month
     ? `<div class="h2"><h2>Jadual training</h2><span>14 hari</span></div>${d.jadual && d.jadual.error ? '<div class="card empty">' + esc(d.jadual.error) + '</div>' : stripAndList(j, 3)}`
     : `<div class="h2"><h2>Training</h2><span>${monLabel(m)}</span></div>${trainCard(c, m)}`;
-  return `${hero(d, p, c, m)}
-  <div class="h2"><h2>Coaching</h2><span>${monLabel(m)}</span></div>${coachCard(c, m)}${jadual}`;
+  return `<div class="grid">${hero(d, p, c, m)}
+  <div class="blk"><div class="h2"><h2>Coaching</h2><span>${monLabel(m)}</span></div>${coachCard(c, m)}</div></div>${jadual}`;
 }
 function viewProduk(d, m) {
   const { p } = parts(d);
   if (!p) return '<div class="card empty">Data produk digital tak dapat dibaca.</div>';
   const v = prodOf(p, m), pm = prevMon(m), hasPrev = monList(d).indexOf(pm) >= 0, diff = v - prodOf(p, pm);
-  return `<div class="card"><div class="kpi"><div class="k">Income produk digital · ${monLabel(m)}</div>
+  return `<div class="grid"><div class="card"><div class="kpi"><div class="k">Income produk digital · ${monLabel(m)}</div>
     <div class="v g" style="font-size:34px">${rm(v)}</div><div class="n">untung bersih HQ${m === d.month && p.hingga ? ' · data hingga ' + esc(p.hingga) : ''}</div>
     ${hasPrev ? `<div class="n" style="margin-top:6px">${diff >= 0 ? '▲' : '▼'} ${rm(Math.abs(diff))} berbanding ${monLabel(pm)}</div>` : ''}</div></div>
-  <div class="h2"><h2>Ikut bulan</h2><span>sejak ${monLabel(monList(d)[0])}</span></div>
-  <div class="card">${monthBars(d, m, ym => ({ total: prodOf(p, ym) }), false)}</div>`;
+  <div class="blk"><div class="h2"><h2>Ikut bulan</h2><span>sejak ${monLabel(monList(d)[0])}</span></div>
+  <div class="card">${monthBars(d, m, ym => ({ total: prodOf(p, ym) }), false)}</div></div></div>`;
 }
 function viewCoaching(d, m) {
   const { c } = parts(d);
   if (!c) return '<div class="card empty">Data coaching tak dapat dibaca.</div>';
   return `${coachCard(c, m)}
-  <div class="h2"><h2>Dari mana sales & income</h2><span>${monLabel(m)}</span></div>${sumberCard(c, m)}
-  <div class="h2"><h2>Income coaching ikut bulan</h2></div>
+  <div class="grid"><div class="blk"><div class="h2"><h2>Dari mana sales & income</h2><span>${monLabel(m)}</span></div>${sumberCard(c, m)}</div>
+  <div class="blk"><div class="h2"><h2>Income coaching ikut bulan</h2></div>
   <div class="card">${monthBars(d, m, ym => { const x = coachOf(c, ym); return { total: x.income, parts: x.sumber.map(s => s.income) }; }, true)}
-    <div class="note"><i class="dot" style="background:var(--direct)"></i>Direct &nbsp; <i class="dot" style="background:var(--amsyar)"></i>Amsyar PIC &nbsp; <i class="dot" style="background:var(--purple)"></i>Aqmal PIC</div></div>
-  <div class="h2"><h2>Training</h2><span>${monLabel(m)}</span></div>${trainCard(c, m)}
-  <div class="h2"><h2>Baki client</h2><span>sekarang · ${rm(c.bakiClient)}</span></div>
-  <div class="card list">${(c.bakiClientSenarai || []).map(b => `<div class="it"><span>${esc(b.client)}</span><b>${rm(b.baki)}</b></div>`).join('') || '<div class="empty">Semua client dah bayar.</div>'}</div>
-  <div class="h2"><h2>Bayaran team</h2><span>sekarang · ${rm(c.perluBayarTeam)}</span></div>
-  <div class="card list">${(c.bayarTeam || []).map(t => `<div class="it"><span>${esc(t.nama)}</span><b>${t.baki > 0.5 ? rm(t.baki) : 'Selesai'}</b></div>`).join('')}</div>`;
+    <div class="note"><i class="dot" style="background:var(--direct)"></i>Direct &nbsp; <i class="dot" style="background:var(--amsyar)"></i>Amsyar PIC &nbsp; <i class="dot" style="background:var(--purple)"></i>Aqmal PIC</div></div></div></div>
+  <div class="grid g3"><div class="blk"><div class="h2"><h2>Training</h2><span>${monLabel(m)}</span></div>${trainCard(c, m)}</div>
+  <div class="blk"><div class="h2"><h2>Baki client</h2><span>sekarang · ${rm(c.bakiClient)}</span></div>
+  <div class="card list">${(c.bakiClientSenarai || []).map(b => `<div class="it"><span>${esc(b.client)}</span><b>${rm(b.baki)}</b></div>`).join('') || '<div class="empty">Semua client dah bayar.</div>'}</div></div>
+  <div class="blk"><div class="h2"><h2>Bayaran team</h2><span>sekarang · ${rm(c.perluBayarTeam)}</span></div>
+  <div class="card list">${(c.bayarTeam || []).map(t => `<div class="it"><span>${esc(t.nama)}</span><b>${t.baki > 0.5 ? rm(t.baki) : 'Selesai'}</b></div>`).join('')}</div></div></div>`;
 }
 function viewJadual(d, m) {
   const { c } = parts(d);
@@ -317,11 +348,12 @@ function viewJadual(d, m) {
     j.forEach(e => { (groups[e.mula.slice(0, 10)] = groups[e.mula.slice(0, 10)] || []).push(e); });
     const keys = Object.keys(groups).sort();
     html = stripAndList(j, 0).replace('<div class="empty">Tiada acara dalam 14 hari.</div>', '');
-    html += keys.map(k => {
+    html += '<div class="grid g3">' + keys.map(k => {
       const dt = new Date(k + 'T00:00:00');
-      return `<div class="dayhead">${HARI[dt.getDay()]}, ${dt.getDate()} ${BLN[dt.getMonth()]}</div><div class="card">${groups[k].map(e =>
-        `<div class="ev"><div class="d" style="font-size:12px;font-weight:600;color:var(--ink)">${e.sepanjangHari ? 'Hari<br>penuh' : e.mula.slice(11, 16)}</div><div class="m"><b>${esc(e.tajuk)}</b><span>${esc(evTime(e))}${e.lokasi ? ' · ' + esc(e.lokasi) : ''}</span></div></div>`).join('')}</div>`;
-    }).join('') || '<div class="card empty" style="margin-top:12px">Tiada acara dalam 14 hari.</div>';
+      return `<div class="blk"><div class="dayhead">${HARI[dt.getDay()]}, ${dt.getDate()} ${BLN[dt.getMonth()]}</div><div class="card">${groups[k].map(e =>
+        `<div class="ev"><div class="d" style="font-size:12px;font-weight:600;color:var(--ink)">${e.sepanjangHari ? 'Hari<br>penuh' : e.mula.slice(11, 16)}</div><div class="m"><b>${esc(e.tajuk)}</b><span>${esc(evTime(e))}${e.lokasi ? ' · ' + esc(e.lokasi) : ''}</span></div></div>`).join('')}</div></div>`;
+    }).join('') + '</div>';
+    if (!keys.length) html += '<div class="card empty" style="margin-top:12px">Tiada acara dalam 14 hari.</div>';
   }
   return html + `<div class="h2"><h2>Training dalam sheet</h2><span>${monLabel(m)}</span></div>${trainCard(c, m)}`;
 }

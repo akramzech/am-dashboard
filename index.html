@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E0E10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Am">
+<title>Am Dashboard</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-character.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-character.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E0E10; --paper:#F6F4EF; --card:#FFFFFF; --text:#202126; --muted:#6B6F76; --line:rgba(27,31,38,.10);
+  --yellow:#FFE600; --yellow-soft:#FFF6B8; --sand:#ECE7DB; --green:#7FB069; --green-t:#3D6B2A; --amber:#9A6B00;
+  --purple:#B9A6E8; --direct:#2B2D31; --amsyar:#F4CF50;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper)}
+body{font-family:'Poppins',-apple-system,Arial,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased;min-height:100vh}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+.wrap{max-width:520px;margin:0 auto;position:relative;min-height:100vh}
+/* cover */
+.cover{height:210px;background:#1a1a1d url(assets/cover.jpg) 70% 30%/cover;position:relative}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,16,.45),rgba(14,14,16,.05) 55%,rgba(14,14,16,.2))}
+.topbar{position:absolute;z-index:2;top:calc(env(safe-area-inset-top) + 14px);left:18px;right:18px;display:flex;align-items:center;justify-content:space-between}
+.mark{background:var(--ink);color:#F2EEE8;font-weight:700;font-size:15px;padding:8px 13px;border-radius:13px}
+.mark b{color:var(--yellow)}
+.top-r{display:flex;gap:10px;align-items:center}
+.icon-btn{width:44px;height:44px;border-radius:14px;background:var(--ink);display:grid;place-items:center}
+.icon-btn svg{width:20px;height:20px;stroke:#F2EEE8;fill:none;stroke-width:1.8}
+.icon-btn.spin svg{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.ava{width:48px;height:48px;border-radius:50%;background:var(--yellow) url(assets/coach-am.png) 50% 6%/150% auto no-repeat;border:2px solid #fff}
+/* sheet */
+.sheet{position:relative;margin-top:-30px;background:var(--paper);border-radius:28px 28px 0 0;padding:24px 18px 120px}
+h1{font-size:29px;font-weight:700;letter-spacing:-1px;line-height:1.1}
+.sub{color:var(--muted);font-size:14px;line-height:1.45;margin-top:6px}
+.pills{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:14px}
+.pill svg{width:17px;height:17px;fill:none;stroke-width:2}
+.pill.y{background:var(--yellow);color:var(--ink)} .pill.y svg{stroke:var(--ink)}
+.pill.k{background:var(--ink);color:#F2EEE8} .pill.k svg{stroke:var(--yellow)}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.warn{font-size:12.5px;color:var(--amber);background:#FFF4C7;border-radius:12px;padding:9px 12px;margin-top:12px}
+/* hero */
+.hero{margin-top:18px;background:var(--ink);border-radius:24px;color:#F2EEE8;position:relative;overflow:hidden;padding:20px 20px 18px}
+.hero .lbl{font-size:13px;color:#A7A29B}
+.hero .big{font-size:42px;font-weight:700;letter-spacing:-1.5px;margin-top:4px;line-height:1}
+.hero .big small{font-size:19px;font-weight:600;color:#A7A29B;margin-right:4px;letter-spacing:0}
+.hero .cut{position:absolute;right:-16px;bottom:0;width:140px;height:178px;background:url(assets/coach-am.png) 50% 0/100% auto no-repeat}
+.hero .glow{position:absolute;right:-40px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,230,0,.26),rgba(255,230,0,0) 70%)}
+.stack{margin-top:16px;height:12px;border-radius:99px;overflow:hidden;display:flex;width:62%;background:#2a2a2e;position:relative;z-index:1}
+.stack i{display:block;height:100%}
+.legend{margin-top:12px;display:grid;gap:6px;width:62%;position:relative;z-index:1}
+.legend div{display:flex;justify-content:space-between;font-size:13px;color:#C9C4BC}
+.legend b{color:#F2EEE8;font-weight:600}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px}
+/* sections + cards */
+.h2{display:flex;align-items:baseline;justify-content:space-between;margin:24px 2px 10px}
+.h2 h2{font-size:17px;font-weight:700;letter-spacing:-.3px}
+.h2 span{font-size:12.5px;color:var(--muted)}
+.card{background:var(--card);border-radius:22px;padding:16px;border:1px solid var(--line)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:700;letter-spacing:-.6px;margin-top:2px}
+.kpi .v.g{color:var(--green-t)} .kpi .v.a{color:var(--amber)}
+.kpi .n{font-size:11.5px;color:var(--muted);margin-top:2px}
+.bars{display:grid;gap:12px}
+.bar .t{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;gap:10px}
+.bar .t b{font-weight:600;white-space:nowrap}
+.track{height:10px;background:#F0EDE6;border-radius:99px;overflow:hidden;display:flex}
+.track i{display:block;height:100%}
+.cols{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:18px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.col .st{width:100%;max-width:42px;display:flex;flex-direction:column-reverse;border-radius:8px 8px 3px 3px;overflow:hidden;background:#F0EDE6}
+.col .st i{display:block}
+.col span{font-size:11px;color:var(--muted)}
+.col b{font-size:10.5px;font-weight:600;white-space:nowrap}
+.list .it{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px}
+.list .it:first-child{border-top:0}
+.list .it b{font-weight:600;white-space:nowrap}
+/* month picker */
+.pill .chev{width:16px;height:16px;margin-left:-2px;transition:transform .2s}
+.pill.open .chev{transform:rotate(180deg)}
+.pills + .card,.months + .card,.warn + .card{margin-top:18px}
+.months{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.mchip{flex:none;height:38px;padding:0 15px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:13px;white-space:nowrap}
+.mchip.on{background:var(--ink);color:#F2EEE8;border-color:var(--ink)}
+.delta{position:relative;z-index:1;font-size:12px;color:#A7A29B;margin-top:10px;width:62%}
+button.col{font:inherit;color:inherit}
+.col .st{opacity:.42;transition:opacity .2s}
+.col.sel .st{opacity:1}
+.col.sel span{color:var(--ink);font-weight:600}
+.ev .d.done{background:#E4F0DC;color:#3D6B2A}
+/* calendar */
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.day{text-align:center;padding:7px 0 8px;border-radius:13px;font-size:10.5px;color:var(--muted)}
+.day b{display:block;font-size:15px;color:var(--text);font-weight:600;margin-top:2px}
+.day.today{background:var(--ink);color:#A7A29B} .day.today b{color:#F2EEE8}
+.pip{width:6px;height:6px;border-radius:50%;margin:5px auto 0;background:transparent}
+.pip.on{background:var(--yellow);box-shadow:0 0 0 1.5px #D9C200 inset}
+.ev{display:flex;gap:13px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.ev:first-child{border-top:0}
+.ev .d{width:50px;height:54px;border-radius:15px;background:var(--yellow-soft);display:grid;place-items:center;text-align:center;font-size:10.5px;color:#6b5d00;line-height:1.15;flex:none}
+.ev .d b{display:block;font-size:18px;color:var(--ink)}
+.ev .m{min-width:0}
+.ev .m b{font-size:14.5px;font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev .m span{font-size:12px;color:var(--muted)}
+.dayhead{font-size:12.5px;font-weight:600;color:var(--muted);margin:14px 2px 4px}
+.empty{font-size:13px;color:var(--muted);padding:6px 0}
+/* nav */
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;background:var(--ink);display:grid;grid-template-columns:repeat(4,1fr);padding:10px 6px calc(env(safe-area-inset-bottom) + 10px);border-radius:22px 22px 0 0;z-index:5}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;color:#9C9890;padding:4px 0}
+.nav svg{width:23px;height:23px;fill:none;stroke:#C9C4BC;stroke-width:1.7}
+.nav button.on{color:var(--yellow)} .nav button.on svg{stroke:var(--yellow)}
+/* login */
+.login{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;justify-content:center;padding:28px 24px max(32px,env(safe-area-inset-bottom));background:#15091d;color:#fff;overflow:hidden}
+.login-art{position:absolute;z-index:-2;inset:0;background:#15091d url(assets/login-sunset.jpg) center top/cover no-repeat}
+.login::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(16,6,25,.15) 60%,rgba(16,6,25,.75) 100%);pointer-events:none}
+.login-content{width:100%;max-width:390px;text-align:left;margin-top:56svh}
+.login h1{font-size:32px;line-height:1.12;color:#fff;letter-spacing:-1px;margin:0 0 10px}
+.login .sub{font-size:14px;line-height:1.6;color:#e0d9e7;margin:0;max-width:360px}
+.login input{width:100%;height:58px;border-radius:16px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.10);color:#fff;font:600 22px Poppins,Arial;letter-spacing:8px;text-align:center;margin-top:22px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);outline-offset:4px}
+.login input:focus-visible{outline:2px solid #ffc57a;border-color:transparent}
+.login .pill{width:100%;justify-content:center;margin-top:12px;height:54px;font-size:16px;background:#ffe600;color:#17111c;box-shadow:0 8px 28px rgba(0,0,0,.2)}
+.err{color:#8F2F36;font-size:13px;margin-top:10px;text-align:center}
+.login .err{color:#ffd0d5;text-align:left}
+@media(min-width:720px){.login{justify-content:flex-end;align-items:center;padding:64px max(6vw,40px);min-height:100svh}.login-art{right:auto;width:min(58%,640px);background-size:cover;background-position:center 18%;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent);mask-image:linear-gradient(90deg,#000 62%,transparent)}.login::after{display:none}.login-content{margin-top:0;max-width:380px;position:relative}.login h1{font-size:42px}}
+@media(max-width:719px) and (max-height:740px){.login{min-height:740px}.login-content{margin-top:400px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+'use strict';
+const API_URL = 'https://script.google.com/macros/s/AKfycbxN3hgYCsBPrz95wKycEiteY8MZHLxXQ02OnHRkSmb9vBwlVoQbAZwAKbdIj22dawqwfQ/exec';
+const PIN_KEY = 'am_pin_v1', CACHE_KEY = 'am_cache_v1', VIEW_KEY = 'am_view_v1';
+const SAMPLE = window.AM_SAMPLE || null;
+const BLN = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+const HARI = ['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'];
+const S = { data: null, view: 'utama', mon: '', pick: false, loading: false, err: '', locked: false, lockMsg: '' };
+try { S.view = localStorage.getItem(VIEW_KEY) || 'utama'; } catch (e) {}
+const QS = new URLSearchParams(location.search); if (QS.get('v')) S.view = QS.get('v'); if (QS.get('m')) S.mon = QS.get('m'); if (QS.get('pick')) S.pick = true;
+
+const $app = document.getElementById('app');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rm = n => 'RM' + Math.round(Number(n) || 0).toLocaleString('en-MY');
+const rmK = n => { n = Number(n) || 0; return Math.abs(n) >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1) + 'k' : String(Math.round(n)); };
+const monLabel = ym => { const [y, m] = String(ym).split('-'); return BLN[(+m || 1) - 1] + ' ' + y; };
+const monShort = ym => BLN[(+String(ym).split('-')[1] || 1) - 1];
+const readPin = () => { try { return localStorage.getItem(PIN_KEY) || ''; } catch (e) { return ''; } };
+const writePin = p => { try { localStorage.setItem(PIN_KEY, p); } catch (e) {} };
+const clearPin = () => { try { localStorage.removeItem(PIN_KEY); localStorage.removeItem(CACHE_KEY); } catch (e) {} };
+const readCache = () => { try { return JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) { return null; } };
+const writeCache = d => { try { localStorage.setItem(CACHE_KEY, JSON.stringify(d)); } catch (e) {} };
+let PIN = SAMPLE ? '' : readPin();
+
+const I = {
+  reload: '<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg>',
+  cal: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>',
+  home: '<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>',
+  produk: '<svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg>',
+  coach: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 5.5a3 3 0 0 1 0 5.6M18 14.3c1.4.7 2.3 2.4 2.6 4.7"/></svg>',
+  chev: '<svg viewBox="0 0 24 24" class="chev"><path d="M7 10l5 5 5-5"/></svg>',
+  lock: '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
+};
+
+/* ---------- data helpers ---------- */
+function parts(d) {
+  const p = d && d.produk && !d.produk.error ? d.produk : null;
+  const c = d && d.coaching && !d.coaching.error ? d.coaching : null;
+  const j = d && Array.isArray(d.jadual) ? d.jadual : [];
+  return { p, c, j };
+}
+function errs(d) {
+  const out = [];
+  if (d && d.produk && d.produk.error) out.push('Produk digital: ' + d.produk.error);
+  if (d && d.coaching && d.coaching.error) out.push('Coaching: ' + d.coaching.error);
+  if (d && d.jadual && d.jadual.error) out.push('Jadual: ' + d.jadual.error);
+  const s = d && d.coaching && d.coaching.semak;
+  if (s && s.sama === false) out.push('Semak: income ' + monLabel(s.bulan) + ' di app ' + rm(s.kiraApi) + ' tak sama dengan Ringkasan ' + rm(s.ringkasan) + '. Beritahu Claude.');
+  return out;
+}
+function monList(d) { return Array.isArray(d.bulan) && d.bulan.length ? d.bulan : [d.month]; }
+function selMon(d) { const ms = monList(d); return ms.indexOf(S.mon) >= 0 ? S.mon : ms.indexOf(d.month) >= 0 ? d.month : ms[ms.length - 1]; }
+function prevMon(ym) { let [y, m] = String(ym).split('-').map(Number); m--; if (!m) { m = 12; y--; } return y + '-' + String(m).padStart(2, '0'); }
+function monName(d, m) { return m === d.month ? 'bulan ni' : monLabel(m); }
+function prodOf(p, ym) { const r = p && (p.ikutBulan || []).find(x => x.bulan === ym); return r ? r.income : 0; }
+const SUMBER = ['Direct Am', 'Amsyar PIC', 'Aqmal PIC'];
+function coachOf(c, ym) {
+  const r = c && (c.ikutBulan || []).find(x => x.bulan === ym);
+  return r || { bulan: ym, sales: 0, untung: 0, income: 0, sumber: SUMBER.map(s => ({ sumber: s, sales: 0, untung: 0, bahagian: 0, upah: 0, income: 0 })) };
+}
+function dayKey(dt) { return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0'); }
+function evTime(e) { return e.sepanjangHari ? 'Sepanjang hari' : e.mula.slice(11, 16) + (e.tamat ? '–' + e.tamat.slice(11, 16) : ''); }
+const SRC_COLOR = ['var(--direct)', 'var(--amsyar)', 'var(--purple)'];
+
+/* ---------- views ---------- */
+function header() {
+  return `<div class="cover"></div>
+  <div class="topbar"><div class="mark">coach am<b>.</b></div>
+    <div class="top-r"><button class="icon-btn ${S.loading ? 'spin' : ''}" data-act="reload" aria-label="Reload">${I.reload}</button><div class="ava"></div></div></div>`;
+}
+function hero(d, p, c, m) {
+  const prod = prodOf(p, m), coach = coachOf(c, m).income, sum = prod + coach, tot = sum || 1;
+  const pm = prevMon(m), hasPrev = monList(d).indexOf(pm) >= 0;
+  const diff = sum - (prodOf(p, pm) + coachOf(c, pm).income);
+  const delta = hasPrev ? `<div class="delta">${diff >= 0 ? '▲' : '▼'} ${rm(Math.abs(diff))} berbanding ${monLabel(pm)}</div>` : '';
+  const future = m > d.month ? '<div class="delta">Ikut booking yang dah ada. Belum muktamad.</div>' : '';
+  return `<div class="hero"><div class="glow"></div><div class="cut"></div>
+    <div class="lbl">Income kau ${m === d.month ? 'bulan ni' : '· ' + monLabel(m)}</div>
+    <div class="big"><small>RM</small>${Math.round(sum).toLocaleString('en-MY')}</div>
+    <div class="stack"><i style="width:${prod / tot * 100}%;background:var(--yellow)"></i><i style="width:${coach / tot * 100}%;background:#F2EEE8"></i></div>
+    <div class="legend"><div><span><i class="dot" style="background:var(--yellow)"></i>Produk digital</span><b>${p ? rm(prod) : '–'}</b></div>
+    <div><span><i class="dot" style="background:#F2EEE8"></i>Coaching</span><b>${c ? rm(coach) : '–'}</b></div></div>${delta}${future}</div>`;
+}
+function coachCard(c, m) {
+  if (!c) return '<div class="card empty">Data coaching tak dapat dibaca.</div>';
+  const x = coachOf(c, m);
+  return `<div class="card"><div class="row2">
+    <div class="kpi"><div class="k">Income coaching</div><div class="v g">${rm(x.income)}</div><div class="n">bahagian kau + upah</div></div>
+    <div class="kpi"><div class="k">Untung coaching</div><div class="v">${rm(x.untung)}</div><div class="n">sales − kos</div></div>
+    <div class="kpi"><div class="k">Sales coaching</div><div class="v">${rm(x.sales)}</div><div class="n">jumlah jualan</div></div>
+    <div class="kpi"><div class="k">Perlu bayar team</div><div class="v a">${rm(c.perluBayarTeam)}</div><div class="n">sekarang · ${(c.bayarTeam || []).filter(t => t.baki > 0.5).map(t => esc(t.nama) + ' ' + rmK(t.baki)).join(' · ') || 'semua dah bayar'}</div></div>
+  </div></div>`;
+}
+function sumberCard(c, m) {
+  if (!c) return '';
+  const src = coachOf(c, m).sumber;
+  const max = Math.max(1, ...src.map(s => s.sales));
+  return `<div class="card bars">${src.map((s, i) => `<div class="bar"><div class="t"><span>${esc(s.sumber)}</span><b>${rm(s.sales)}</b></div>
+    <div class="track"><i style="width:${s.sales / max * 100}%;background:${SRC_COLOR[i] || 'var(--ink)'}"></i></div>
+    <div class="t" style="margin:6px 0 0;font-size:12px;color:var(--muted)"><span>Income kau ${rm(s.income)}</span><span>Untung ${rm(s.untung)}</span></div></div>`).join('')}</div>`;
+}
+function trainCard(c, m) {
+  if (!c) return '<div class="card empty">Data coaching tak dapat dibaca.</div>';
+  const list = (c.training || []).filter(t => String(t.tarikh).slice(0, 7) === m);
+  if (!list.length) return '<div class="card empty">Tiada training dalam sheet untuk bulan ni.</div>';
+  return `<div class="card">${list.map(t => {
+    const dt = new Date(t.tarikh + 'T00:00:00');
+    const done = t.status === 'Dah training';
+    return `<div class="ev"><div class="d ${done ? 'done' : ''}">${HARI[dt.getDay()]}<b>${dt.getDate()}</b></div><div class="m"><b>${esc(t.client)}</b>
+      <span>${esc(t.sumber)} · ${esc(t.status || 'Dijadualkan')}${t.tempat ? ' · ' + esc(t.tempat) : ''}</span></div></div>`;
+  }).join('')}</div>`;
+}
+function stripAndList(j, maxItems) {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const has = {}; j.forEach(e => { has[e.mula.slice(0, 10)] = true; });
+  let strip = '<div class="days">';
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(today.getTime() + i * 86400000);
+    strip += `<div class="day ${i === 0 ? 'today' : ''}">${HARI[d.getDay()]}<b>${d.getDate()}</b><div class="pip ${has[dayKey(d)] ? 'on' : ''}"></div></div>`;
+  }
+  strip += '</div>';
+  const items = j.slice(0, maxItems).map(e => {
+    const d = new Date(e.mula.slice(0, 10) + 'T00:00:00');
+    return `<div class="ev"><div class="d">${HARI[d.getDay()]}<b>${d.getDate()}</b></div><div class="m"><b>${esc(e.tajuk)}</b><span>${esc(evTime(e))}${e.lokasi ? ' · ' + esc(e.lokasi) : ''}</span></div></div>`;
+  }).join('');
+  return `<div class="card">${strip}<div style="margin-top:10px">${items || '<div class="empty">Tiada acara dalam 14 hari.</div>'}</div></div>`;
+}
+function monthBars(d, m, valueOf, stacked) {
+  const ms = monList(d);
+  const vals = ms.map(valueOf);
+  const max = Math.max(1, ...vals.map(v => v.total));
+  return `<div class="cols">${ms.map((ym, i) => {
+    const v = vals[i], h = Math.max(4, v.total / max * 110);
+    const segs = stacked ? v.parts.map((x, k) => `<i style="height:${v.total ? x / v.total * 100 : 0}%;background:${SRC_COLOR[k]}"></i>`).join('')
+      : `<i style="height:100%;background:var(--yellow)"></i>`;
+    return `<button class="col ${ym === m ? 'sel' : ''}" data-mon="${ym}"><b>${rmK(v.total)}</b><div class="st" style="height:${h}px">${segs}</div><span>${monShort(ym)}</span></button>`;
+  }).join('')}</div><div class="note">Tekan bar untuk tukar bulan.</div>`;
+}
+function viewUtama(d, m) {
+  const { p, c, j } = parts(d);
+  const jadual = m === d.month
+    ? `<div class="h2"><h2>Jadual training</h2><span>14 hari</span></div>${d.jadual && d.jadual.error ? '<div class="card empty">' + esc(d.jadual.error) + '</div>' : stripAndList(j, 3)}`
+    : `<div class="h2"><h2>Training</h2><span>${monLabel(m)}</span></div>${trainCard(c, m)}`;
+  return `${hero(d, p, c, m)}
+  <div class="h2"><h2>Coaching</h2><span>${monLabel(m)}</span></div>${coachCard(c, m)}${jadual}`;
+}
+function viewProduk(d, m) {
+  const { p } = parts(d);
+  if (!p) return '<div class="card empty">Data produk digital tak dapat dibaca.</div>';
+  const v = prodOf(p, m), pm = prevMon(m), hasPrev = monList(d).indexOf(pm) >= 0, diff = v - prodOf(p, pm);
+  return `<div class="card"><div class="kpi"><div class="k">Income produk digital · ${monLabel(m)}</div>
+    <div class="v g" style="font-size:34px">${rm(v)}</div><div class="n">untung bersih HQ${m === d.month && p.hingga ? ' · data hingga ' + esc(p.hingga) : ''}</div>
+    ${hasPrev ? `<div class="n" style="margin-top:6px">${diff >= 0 ? '▲' : '▼'} ${rm(Math.abs(diff))} berbanding ${monLabel(pm)}</div>` : ''}</div></div>
+  <div class="h2"><h2>Ikut bulan</h2><span>sejak ${monLabel(monList(d)[0])}</span></div>
+  <div class="card">${monthBars(d, m, ym => ({ total: prodOf(p, ym) }), false)}</div>`;
+}
+function viewCoaching(d, m) {
+  const { c } = parts(d);
+  if (!c) return '<div class="card empty">Data coaching tak dapat dibaca.</div>';
+  return `${coachCard(c, m)}
+  <div class="h2"><h2>Dari mana sales & income</h2><span>${monLabel(m)}</span></div>${sumberCard(c, m)}
+  <div class="h2"><h2>Income coaching ikut bulan</h2></div>
+  <div class="card">${monthBars(d, m, ym => { const x = coachOf(c, ym); return { total: x.income, parts: x.sumber.map(s => s.income) }; }, true)}
+    <div class="note"><i class="dot" style="background:var(--direct)"></i>Direct &nbsp; <i class="dot" style="background:var(--amsyar)"></i>Amsyar PIC &nbsp; <i class="dot" style="background:var(--purple)"></i>Aqmal PIC</div></div>
+  <div class="h2"><h2>Training</h2><span>${monLabel(m)}</span></div>${trainCard(c, m)}
+  <div class="h2"><h2>Baki client</h2><span>sekarang · ${rm(c.bakiClient)}</span></div>
+  <div class="card list">${(c.bakiClientSenarai || []).map(b => `<div class="it"><span>${esc(b.client)}</span><b>${rm(b.baki)}</b></div>`).join('') || '<div class="empty">Semua client dah bayar.</div>'}</div>
+  <div class="h2"><h2>Bayaran team</h2><span>sekarang · ${rm(c.perluBayarTeam)}</span></div>
+  <div class="card list">${(c.bayarTeam || []).map(t => `<div class="it"><span>${esc(t.nama)}</span><b>${t.baki > 0.5 ? rm(t.baki) : 'Selesai'}</b></div>`).join('')}</div>`;
+}
+function viewJadual(d, m) {
+  const { c } = parts(d);
+  let html;
+  if (d.jadual && d.jadual.error) html = '<div class="card empty">' + esc(d.jadual.error) + '</div>';
+  else {
+    const j = Array.isArray(d.jadual) ? d.jadual : [];
+    const groups = {};
+    j.forEach(e => { (groups[e.mula.slice(0, 10)] = groups[e.mula.slice(0, 10)] || []).push(e); });
+    const keys = Object.keys(groups).sort();
+    html = stripAndList(j, 0).replace('<div class="empty">Tiada acara dalam 14 hari.</div>', '');
+    html += keys.map(k => {
+      const dt = new Date(k + 'T00:00:00');
+      return `<div class="dayhead">${HARI[dt.getDay()]}, ${dt.getDate()} ${BLN[dt.getMonth()]}</div><div class="card">${groups[k].map(e =>
+        `<div class="ev"><div class="d" style="font-size:12px;font-weight:600;color:var(--ink)">${e.sepanjangHari ? 'Hari<br>penuh' : e.mula.slice(11, 16)}</div><div class="m"><b>${esc(e.tajuk)}</b><span>${esc(evTime(e))}${e.lokasi ? ' · ' + esc(e.lokasi) : ''}</span></div></div>`).join('')}</div>`;
+    }).join('') || '<div class="card empty" style="margin-top:12px">Tiada acara dalam 14 hari.</div>';
+  }
+  return html + `<div class="h2"><h2>Training dalam sheet</h2><span>${monLabel(m)}</span></div>${trainCard(c, m)}`;
+}
+
+function render() {
+  if (S.locked && !SAMPLE) { $app.innerHTML = loginView(); const i = document.getElementById('pin'); if (i) i.focus(); return; }
+  const d = S.data;
+  const m = d ? selMon(d) : '';
+  const titles = { utama: ['Am dashboard', 'Income, coaching dan jadual training.'], produk: ['Produk digital', 'Untung bersih HQ dari App Feed.'],
+    coaching: ['Coaching', 'Direct Am + bahagian kau dari Amsyar PIC dan Aqmal PIC.'], jadual: ['Jadual', 'Google Calendar · 14 hari ke depan.'] };
+  const t = titles[S.view] || titles.utama;
+  let body = '';
+  if (!d) body = `<div class="card empty" style="margin-top:18px">${S.loading ? 'Memuatkan data…' : esc(S.err || 'Tiada data lagi.')}</div>`;
+  else body = ({ utama: viewUtama, produk: viewProduk, coaching: viewCoaching, jadual: viewJadual }[S.view] || viewUtama)(d, m);
+  const e = d ? errs(d) : [];
+  const picker = d && S.pick ? `<div class="months">${monList(d).map(ym => `<button class="mchip ${ym === m ? 'on' : ''}" data-mon="${ym}">${monLabel(ym)}${ym === d.month ? ' · kini' : ''}</button>`).join('')}</div>` : '';
+  $app.innerHTML = `<div class="wrap">${header()}
+    <div class="sheet"><h1>${t[0]}</h1><p class="sub">${t[1]}${d ? ' ' + monLabel(m) + '.' : ''}</p>
+      <div class="pills"><button class="pill y" data-act="reload">${I.reload}${S.loading ? 'Memuat…' : 'Reload'}</button>
+      <button class="pill k ${S.pick ? 'open' : ''}" data-act="pick" aria-label="Pilih bulan">${I.cal}${d ? monLabel(m) : '–'}${I.chev}</button></div>
+      ${picker}
+      ${S.err && d ? '<div class="warn">' + esc(S.err) + ' Data terakhir dipaparkan.</div>' : ''}
+      ${e.map(x => '<div class="warn">' + esc(x) + '</div>').join('')}
+      ${body}
+      ${d ? '<p class="note" style="margin-top:18px;text-align:center">Dikemas kini ' + new Date(d.readAt).toLocaleString('ms-MY', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' }) + '</p>' : ''}
+    </div>
+    <nav class="nav">${[['utama', 'Utama', I.home], ['produk', 'Produk', I.produk], ['coaching', 'Coaching', I.coach], ['jadual', 'Jadual', I.cal]]
+      .map(n => `<button class="${S.view === n[0] ? 'on' : ''}" data-view="${n[0]}">${n[2]}${n[1]}</button>`).join('')}</nav></div>`;
+}
+function loginView() {
+  return `<div class="login"><div class="login-art" aria-hidden="true"></div><div class="login-content"><h1>Am dashboard</h1>
+    <p class="sub">Masukkan PIN untuk lihat income, coaching dan jadual.</p>
+    <form id="pinform"><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" aria-label="PIN">
+    <button class="pill y" type="submit">${I.lock}Buka</button></form>
+    ${S.lockMsg ? '<p class="err">' + esc(S.lockMsg) + '</p>' : ''}</div></div>`;
+}
+
+/* ---------- load ---------- */
+const TIMEOUT = 45000;
+async function fetchT(url, opts) {
+  const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), TIMEOUT);
+  try { return await fetch(url, Object.assign({}, opts, { signal: ctl.signal, redirect: 'follow' })); } finally { clearTimeout(tm); }
+}
+async function load(pin) {
+  let res;
+  try {
+    res = await fetchT(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ pin: pin, action: 'am' }) });
+  } catch (e) {
+    throw new Error(e && e.name === 'AbortError' ? 'Server lambat menjawab. Cuba lagi.' : 'Tak dapat hubungi server. Semak sambungan internet.');
+  }
+  let j; try { j = await res.json(); } catch (e) { throw new Error('Jawapan server tak sah (' + res.status + ').'); }
+  if (!j || j.ok !== true) throw new Error((j && j.error) || 'Ralat tak diketahui dari server.');
+  return j.data;
+}
+function refresh(pinTry) {
+  if (SAMPLE) { S.data = SAMPLE; render(); return; }
+  const pin = typeof pinTry === 'string' ? pinTry : PIN;
+  if (!pin) { S.locked = true; render(); return; }
+  S.loading = true; S.err = ''; render();
+  load(pin).then(d => {
+    S.data = d; S.locked = false; S.lockMsg = ''; PIN = pin; writePin(pin); writeCache(d);
+  }).catch(e => {
+    const m = (e && e.message) || String(e);
+    if (/PIN/.test(m)) { S.locked = true; S.lockMsg = m; PIN = ''; clearPin(); S.data = null; }
+    else S.err = m;
+  }).then(() => { S.loading = false; render(); });
+}
+document.addEventListener('click', e => {
+  const v = e.target.closest('[data-view]');
+  if (v) { S.view = v.dataset.view; try { localStorage.setItem(VIEW_KEY, S.view); } catch (x) {} render(); window.scrollTo(0, 0); return; }
+  const mo = e.target.closest('[data-mon]');
+  if (mo) { S.mon = mo.dataset.mon; S.pick = false; render(); return; }
+  const a = e.target.closest('[data-act]');
+  if (a && a.dataset.act === 'pick') { S.pick = !S.pick; render(); return; }
+  if (a && a.dataset.act === 'reload' && !S.loading) refresh();
+});
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'pinform') return;
+  e.preventDefault();
+  const v = (document.getElementById('pin').value || '').trim();
+  if (v) refresh(v);
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !S.locked && !SAMPLE && S.data && Date.now() - new Date(S.data.readAt).getTime() > 120000) refresh(); });
+
+if (SAMPLE) { S.data = SAMPLE; render(); }
+else if (!PIN) { S.locked = true; render(); }
+else { S.data = readCache(); render(); refresh(); }
+})();
+</script>
+</body>
+</html>

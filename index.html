@@ -84,6 +84,18 @@ h1{font-size:29px;font-weight:700;letter-spacing:-1px;line-height:1.1}
 .list .it{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px}
 .list .it:first-child{border-top:0}
 .list .it b{font-weight:600;white-space:nowrap}
+/* fighter */
+.fr{padding:14px 0;border-top:1px solid var(--line)}
+.fr:first-child{border-top:0;padding-top:2px}
+.fr .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.fr .top b{font-size:16px;font-weight:700}
+.fr .top strong{font-size:18px;font-weight:700;letter-spacing:-.4px;white-space:nowrap}
+.fr .track{margin:8px 0 6px}
+.fr .sub{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted)}
+.fr .pay{margin-top:8px;display:grid;gap:4px;font-size:12.5px}
+.fr .pay span{display:flex;justify-content:space-between;gap:10px}
+.fr .pay em{font-style:normal;font-weight:600;white-space:nowrap}
+.fr .pay .ok{color:var(--green-t)} .fr .pay .due{color:var(--amber)} .fr .pay .nil{color:var(--muted)}
 /* month picker */
 .pill .chev{width:16px;height:16px;margin-left:-2px;transition:transform .2s}
 .pill.open .chev{transform:rotate(180deg)}
@@ -114,7 +126,7 @@ button.col{font:inherit;color:inherit}
 .dayhead{font-size:12.5px;font-weight:600;color:var(--muted);margin:14px 2px 4px}
 .empty{font-size:13px;color:var(--muted);padding:6px 0}
 /* nav */
-.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;background:var(--ink);display:grid;grid-template-columns:repeat(4,1fr);padding:10px 6px calc(env(safe-area-inset-bottom) + 10px);border-radius:22px 22px 0 0;z-index:5}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;background:var(--ink);display:grid;grid-template-columns:repeat(5,1fr);padding:10px 6px calc(env(safe-area-inset-bottom) + 10px);border-radius:22px 22px 0 0;z-index:5}
 .nav button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;color:#9C9890;padding:4px 0}
 .nav svg{width:23px;height:23px;fill:none;stroke:#C9C4BC;stroke-width:1.7}
 .nav button.on{color:var(--yellow)} .nav button.on svg{stroke:var(--yellow)}
@@ -199,6 +211,7 @@ const I = {
   produk: '<svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg>',
   coach: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 5.5a3 3 0 0 1 0 5.6M18 14.3c1.4.7 2.3 2.4 2.6 4.7"/></svg>',
   chev: '<svg viewBox="0 0 24 24" class="chev"><path d="M7 10l5 5 5-5"/></svg>',
+  team: '<svg viewBox="0 0 24 24"><circle cx="8" cy="8.5" r="2.8"/><circle cx="16" cy="8.5" r="2.8"/><path d="M3 18.5c.5-2.7 2.5-4.3 5-4.3s4.5 1.6 5 4.3M11 18.5c.5-2.7 2.5-4.3 5-4.3s4.5 1.6 5 4.3"/></svg>',
   lock: '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
 };
 
@@ -338,6 +351,40 @@ function viewCoaching(d, m) {
   <div class="blk"><div class="h2"><h2>Bayaran team</h2><span>sekarang · ${rm(c.perluBayarTeam)}</span></div>
   <div class="card list">${(c.bayarTeam || []).map(t => `<div class="it"><span>${esc(t.nama)}</span><b>${t.baki > 0.5 ? rm(t.baki) : 'Selesai'}</b></div>`).join('')}</div></div></div>`;
 }
+const FST = { 'Lunas': 'ok', 'Sebahagian': 'due', 'Belum bayar': 'due', 'Lebih bayar': 'due' };
+function fRow(f, m) {
+  const x = (f.ikutBulan || []).find(b => b.bulan === m) || { coaching: 0, pic: 0, upah: 0, fbs: 0, fbsBahagian: 0, fbsDah: 0, fbsBaki: 0, fbsStatus: 'Tiada data', total: 0 };
+  const tot = x.total || 1;
+  let fbsLine;
+  if (x.fbsStatus === 'Tiada data') fbsLine = '<span><span>FBS</span><em class="nil">tiada data</em></span>';
+  else if (x.fbs <= 0) fbsLine = `<span><span>FBS${x.fbsBahagian < 0 ? ' · rugi ' + rm(Math.abs(x.fbsBahagian)) : ''}</span><em class="nil">RM0, tiada bayaran</em></span>`;
+  else fbsLine = `<span><span>FBS · dah bayar ${rm(x.fbsDah)}</span><em class="${FST[x.fbsStatus] || 'nil'}">${x.fbsStatus === 'Lunas' ? 'Lunas' : 'baki ' + rm(x.fbsBaki)}</em></span>`;
+  const coachLine = !f.coaching ? '' : f.coachingBaki == null ? '<span><span>Coaching · belum bayar</span><em class="nil">–</em></span>'
+    : `<span><span>Coaching · belum bayar (semua bulan)</span><em class="${f.coachingBaki > 0.5 ? 'due' : 'ok'}">${f.coachingBaki > 0.5 ? rm(f.coachingBaki) : 'Selesai'}</em></span>`;
+  return `<div class="fr"><div class="top"><b>${esc(f.nama)}</b><strong>${rm(x.total)}</strong></div>
+    <div class="track"><i style="width:${x.coaching / tot * 100}%;background:var(--direct)"></i><i style="width:${x.fbs / tot * 100}%;background:var(--yellow)"></i></div>
+    <div class="sub"><span>Coaching ${f.coaching ? rm(x.coaching) : '–'}</span><span>FBS 40% ${rm(x.fbs)}</span></div>
+    <div class="pay">${fbsLine}${coachLine}</div></div>`;
+}
+function viewFighter(d, m) {
+  const F = d.fighter && !d.fighter.error ? d.fighter : null;
+  if (!F) return '<div class="card empty">Data fighter tak dapat dibaca' + (d.fighter && d.fighter.error ? ': ' + esc(d.fighter.error) : '.') + '</div>';
+  const of = (f, ym) => (f.ikutBulan || []).find(b => b.bulan === ym) || { coaching: 0, fbs: 0, total: 0 };
+  const list = F.senarai.slice().sort((a, b) => of(b, m).total - of(a, m).total);
+  const sc = list.reduce((a, f) => a + of(f, m).coaching, 0), sf = list.reduce((a, f) => a + of(f, m).fbs, 0);
+  const warn = [!F.fbsOk ? 'Data FBS tak dapat dibaca.' : '', !F.coachingOk ? 'Data coaching tak dapat dibaca.' : ''].filter(Boolean).map(x => '<div class="warn">' + x + '</div>').join('');
+  return `${warn}<div class="card"><div class="kpi"><div class="k">Income semua fighter · ${monLabel(m)}</div>
+    <div class="v" style="font-size:30px">${rm(sc + sf)}</div></div>
+    <div class="row2" style="margin-top:12px"><div class="kpi"><div class="k"><i class="dot" style="background:var(--direct)"></i>Dari coaching</div><div class="v">${rm(sc)}</div><div class="n">bahagian PIC + upah</div></div>
+    <div class="kpi"><div class="k"><i class="dot" style="background:var(--yellow)"></i>Dari FBS</div><div class="v">${rm(sf)}</div><div class="n">40% produk digital, rugi = RM0</div></div></div></div>
+  <div class="grid"><div class="blk"><div class="h2"><h2>Setiap fighter</h2><span>${monLabel(m)}</span></div>
+    <div class="card">${list.map(f => fRow(f, m)).join('')}</div></div>
+  <div class="blk"><div class="h2"><h2>Ikut bulan</h2><span>semua fighter</span></div>
+    <div class="card">${monthBars(d, m, ym => { const c = list.reduce((a, f) => a + of(f, ym).coaching, 0), b = list.reduce((a, f) => a + of(f, ym).fbs, 0); return { total: c + b, parts: [c, b] }; }, true)
+      .replace(/background:var\(--amsyar\)/g, 'background:var(--yellow)')}
+    <div class="note"><i class="dot" style="background:var(--direct)"></i>Coaching &nbsp; <i class="dot" style="background:var(--yellow)"></i>FBS</div></div>
+    <p class="note" style="margin-top:12px">Bayaran FBS direkod dalam app VGC HQ (tab Fighter). Bayaran coaching direkod dalam sheet coaching, tab Bayaran Team.</p></div></div>`;
+}
 function viewJadual(d, m) {
   const { c } = parts(d);
   let html;
@@ -363,11 +410,11 @@ function render() {
   const d = S.data;
   const m = d ? selMon(d) : '';
   const titles = { utama: ['Am dashboard', 'Income, coaching dan jadual training.'], produk: ['Produk digital', 'Untung bersih HQ dari App Feed.'],
-    coaching: ['Coaching', 'Direct Am + bahagian kau dari Amsyar PIC dan Aqmal PIC.'], jadual: ['Jadual', 'Google Calendar · 14 hari ke depan.'] };
+    coaching: ['Coaching', 'Direct Am + bahagian kau dari Amsyar PIC dan Aqmal PIC.'], fighter: ['Fighter', 'Income setiap fighter: coaching + FBS, dan status bayaran.'], jadual: ['Jadual', 'Google Calendar · 14 hari ke depan.'] };
   const t = titles[S.view] || titles.utama;
   let body = '';
   if (!d) body = `<div class="card empty" style="margin-top:18px">${S.loading ? 'Memuatkan data…' : esc(S.err || 'Tiada data lagi.')}</div>`;
-  else body = ({ utama: viewUtama, produk: viewProduk, coaching: viewCoaching, jadual: viewJadual }[S.view] || viewUtama)(d, m);
+  else body = ({ utama: viewUtama, produk: viewProduk, coaching: viewCoaching, fighter: viewFighter, jadual: viewJadual }[S.view] || viewUtama)(d, m);
   const e = d ? errs(d) : [];
   const picker = d && S.pick ? `<div class="months">${monList(d).map(ym => `<button class="mchip ${ym === m ? 'on' : ''}" data-mon="${ym}">${monLabel(ym)}${ym === d.month ? ' · kini' : ''}</button>`).join('')}</div>` : '';
   $app.innerHTML = `<div class="wrap">${header()}
@@ -380,7 +427,7 @@ function render() {
       ${body}
       ${d ? '<p class="note" style="margin-top:18px;text-align:center">Dikemas kini ' + new Date(d.readAt).toLocaleString('ms-MY', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' }) + '</p>' : ''}
     </div>
-    <nav class="nav">${[['utama', 'Utama', I.home], ['produk', 'Produk', I.produk], ['coaching', 'Coaching', I.coach], ['jadual', 'Jadual', I.cal]]
+    <nav class="nav">${[['utama', 'Utama', I.home], ['produk', 'Produk', I.produk], ['coaching', 'Coaching', I.coach], ['fighter', 'Fighter', I.team], ['jadual', 'Jadual', I.cal]]
       .map(n => `<button class="${S.view === n[0] ? 'on' : ''}" data-view="${n[0]}">${n[2]}${n[1]}</button>`).join('')}</nav></div>`;
 }
 function loginView() {

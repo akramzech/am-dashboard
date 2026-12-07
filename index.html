@@ -174,6 +174,35 @@ button.col{font:inherit;color:inherit}
 .split{display:flex;height:12px;border-radius:99px;overflow:hidden;margin:10px 0 8px;background:#F0EDE6}
 .split i{display:block;height:100%}
 @media(min-width:768px){.ksheet{left:auto;right:0;top:0;bottom:0;transform:none;max-height:none;height:100vh;width:440px;max-width:440px;border-radius:26px 0 0 26px;padding:24px 24px 32px}.ksheet .grab{display:none}}
+.pay{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.pay i{width:8px;height:8px;border-radius:50%}
+.pay.r{background:#F6E0E1;color:#8F2F36}.pay.r i{background:#C8474F}
+.pay.y{background:#FFF0A8;color:#6B5A00}.pay.y i{background:#E0B400}
+.pay.g{background:#E4F0DC;color:#3D6B2A}.pay.g i{background:#5E9A47}
+.pay.n{background:#ECE7DB;color:var(--muted)}.pay.n i{background:#B8B1A3}
+.pay.big{height:34px;font-size:13.5px;padding:0 14px}
+.krow .pp{margin-top:8px}.krow .pp:empty{display:none}
+.krow .amt{align-self:flex-start;padding-top:2px}
+.seg{display:flex;gap:6px;margin:0 0 12px;background:#ECE7DB;padding:4px;border-radius:14px}
+.seg button{flex:1 1 auto;min-width:0;height:34px;border-radius:10px;font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.bigpay{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.btnrec{width:100%;height:50px;border-radius:16px;background:var(--yellow);color:var(--ink);font-weight:700;font-size:15px;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btnrec[disabled]{opacity:.6}
+.hist .kline span em{display:block;margin:2px 0 0}
+.okmsg{margin-top:12px;background:#E4F0DC;color:#3D6B2A;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600}
+.perr{margin-top:12px;background:#F6E0E1;color:#8F2F36;border-radius:12px;padding:10px 12px;font-size:13px}
+.fld{margin-top:14px}
+.fld label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600}
+.inp{height:50px;border-radius:14px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;padding:0 14px}
+.inp:focus-within{border-color:var(--ink)}
+.inp input{border:0;outline:0;background:transparent;font:600 16px Poppins,Arial;color:var(--ink);width:100%;min-width:0}
+.inp.big{height:58px}.inp.big input{font-size:24px}
+.inp small{color:var(--muted);font-weight:500;margin-right:6px;font-size:16px}
+.quick{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.quick button{height:34px;padding:0 13px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12.5px;font-weight:600}
+.quick button.on{background:var(--ink);color:#F2EEE8;border-color:var(--ink)}
+.dest{margin-top:14px;font-size:11.5px;color:var(--muted);background:#F0EDE6;border-radius:12px;padding:10px 12px;line-height:1.5}
 /* login */
 .login{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;justify-content:center;padding:28px 24px max(32px,env(safe-area-inset-bottom));background:#15091d;color:#fff;overflow:hidden}
 .login-art{position:absolute;z-index:-2;inset:0;background:#15091d url(assets/login-sunset.jpg) center top/cover no-repeat}
@@ -231,9 +260,9 @@ const PIN_KEY = 'am_pin_v1', CACHE_KEY = 'am_cache_v1', VIEW_KEY = 'am_view_v1';
 const SAMPLE = window.AM_SAMPLE || null;
 const BLN = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
 const HARI = ['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'];
-const S = { data: null, view: 'utama', mon: '', pick: false, kf: 'semua', kAll: false, klien: null, loading: false, err: '', locked: false, lockMsg: '' };
+const S = { data: null, view: 'utama', mon: '', pick: false, kf: 'semua', kp: 'semua', kAll: false, klien: null, pay: null, payMsg: '', loading: false, err: '', locked: false, lockMsg: '' };
 try { S.view = localStorage.getItem(VIEW_KEY) || 'utama'; } catch (e) {}
-const QS = new URLSearchParams(location.search); if (QS.get('v')) S.view = QS.get('v'); if (QS.get('m')) S.mon = QS.get('m'); if (QS.get('pick')) S.pick = true; if (QS.get('k')) S.klien = QS.get('k'); if (QS.get('kall')) S.kAll = true;
+const QS = new URLSearchParams(location.search); if (QS.get('v')) S.view = QS.get('v'); if (QS.get('m')) S.mon = QS.get('m'); if (QS.get('pick')) S.pick = true; if (QS.get('k')) S.klien = QS.get('k'); if (QS.get('kall')) S.kAll = true; if (QS.get('kp')) S.kp = QS.get('kp');
 
 const $app = document.getElementById('app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -395,51 +424,77 @@ function kDate(t) {
   const dt = new Date(t + 'T00:00:00');
   return `<div class="d">${BLN[dt.getMonth()]}<b>${dt.getDate()}</b></div>`;
 }
-function kAmt(k) {
-  if (k.status === 'Batal' || k.status === 'Prospek') return '<span class="nil">' + esc(k.status) + '</span>';
-  if (k.baki > 0.5) return `<span class="due">baki ${rm(k.baki)}</span>`;
-  if (k.harga > 0) return '<span class="paid">Lunas</span>';
-  return '<span class="nil">–</span>';
+function payInfo(k) {
+  if (hidden_(k) || !(k.harga > 0)) return null;
+  if (!(k.dahBayar > 0.5)) return { cls: 'r', key: 'belum', txt: 'Belum bayar' };
+  if (k.baki > 0.5) return { cls: 'y', key: 'baki', txt: 'Deposit · baki ' + rm(k.baki) };
+  return { cls: 'g', key: 'lunas', txt: 'Dah bayar penuh' };
+}
+function payPill(k, big) {
+  const p = payInfo(k);
+  if (!p) return hidden_(k) ? `<span class="pay n${big ? ' big' : ''}"><i></i>${esc(k.status)}</span>` : '';
+  return `<span class="pay ${p.cls}${big ? ' big' : ''}"><i></i>${p.txt}</span>`;
 }
 function klienCard(c) {
   const all = (c && c.klien) || null;
   if (!all) return '<div class="card empty">Senarai klien belum ada dalam data server.</div>';
   const pics = ['Direct Am', 'Amsyar PIC', 'Aqmal PIC'];
   const vis = all.filter(k => S.kAll || !hidden_(k));
-  const list = vis.filter(k => S.kf === 'semua' || k.pic === S.kf)
+  const payOk = k => S.kp === 'semua' || (payInfo(k) || {}).key === S.kp;
+  const picOk = k => S.kf === 'semua' || k.pic === S.kf;
+  const list = vis.filter(k => payOk(k) && picOk(k))
     .slice().sort((a, b) => String(b.tarikh || '9999').localeCompare(String(a.tarikh || '9999')));
   const hid = all.filter(hidden_).length;
+  const base = vis.filter(picOk);
+  const seg = [['semua', 'Semua', base.length], ['belum', 'Belum bayar', base.filter(k => (payInfo(k) || {}).key === 'belum').length],
+    ['baki', 'Ada baki', base.filter(k => (payInfo(k) || {}).key === 'baki').length], ['lunas', 'Lunas', base.filter(k => (payInfo(k) || {}).key === 'lunas').length]];
+  const segHtml = `<div class="seg">${seg.map(([key, l, n]) => `<button class="${S.kp === key ? 'on' : ''}" data-kp="${key}">${l} ${n}</button>`).join('')}</div>`;
   const chip = (key, label, n) => `<button class="kchip ${S.kf === key ? 'on' : ''}" data-kf="${esc(key)}">${key !== 'semua' ? `<i class="dot" style="margin:0;background:${PIC_COLOR[key]}"></i>` : ''}${label} <small>${n}</small></button>`;
-  const chips = `<div class="kchips">${chip('semua', 'Semua', vis.length)}${pics.map(p => chip(p, PIC_SHORT[p], vis.filter(k => k.pic === p).length)).join('')}</div>`;
+  const chips = `<div class="kchips">${chip('semua', 'Semua', vis.filter(payOk).length)}${pics.map(p => chip(p, PIC_SHORT[p], vis.filter(k => k.pic === p && payOk(k)).length)).join('')}</div>`;
   const rows = list.map(k => {
     const st = kSteps(k);
     return `<button class="krow" data-klien="${esc(k.id + '|' + k.pic)}">${kDate(k.tarikh)}
       <div class="mid"><span class="nm">${esc(k.client)}</span>
         <span class="sub"><span class="pic"><i style="background:${PIC_COLOR[k.pic]}"></i>${esc(PIC_SHORT[k.pic] || k.pic)}</span>· ${esc(k.status || '–')}</span>
-        ${hidden_(k) ? '' : `<div class="steps">${st.map(x => `<i class="${x ? 'on' : ''}"></i>`).join('')}</div>`}</div>
-      <div class="amt"><b>${rm(k.harga)}</b>${kAmt(k)}</div></button>`;
+        ${hidden_(k) ? '' : `<div class="steps">${st.map(x => `<i class="${x ? 'on' : ''}"></i>`).join('')}</div>`}
+        <div class="pp">${payPill(k)}</div></div>
+      <div class="amt"><b>${rm(k.harga)}</b></div></button>`;
   }).join('') || '<div class="empty">Tiada klien untuk pilihan ni.</div>';
   const more = hid ? `<button class="kmore" data-kall="1">${S.kAll ? 'Sembunyi prospek & batal' : `Tunjuk prospek & batal (${hid})`}</button>` : '';
-  return `${chips}<div class="card">${rows}${more}</div>`;
+  return `${segHtml}${chips}<div class="card">${rows}${more}</div>`;
 }
-function klienSheet(d) {
+function findKlien(d) {
   const c = d && d.coaching && !d.coaching.error ? d.coaching : null;
-  const k = c && (c.klien || []).find(x => (x.id + '|' + x.pic) === S.klien);
+  return c && (c.klien || []).find(x => (x.id + '|' + x.pic) === S.klien);
+}
+function canPay(k) { return k && !hidden_(k) && k.harga > 0 && k.baki > 0.5 && k.bayaranOk !== false; }
+function klienSheet(d) {
+  const k = findKlien(d);
   if (!k) return '';
+  if (S.pay && S.pay.key === S.klien) return paySheet(k);
   const st = kSteps(k);
   const paidPct = k.harga > 0 ? Math.min(100, k.dahBayar / k.harga * 100) : 0;
   const kos = (k.kosSenarai || []).slice().sort((a, b) => b.amaun - a.amaun);
+  const hist = k.bayaranSenarai || [];
   const tdate = k.tarikh ? new Date(k.tarikh + 'T00:00:00') : null;
   const when = tdate ? `${HARI[tdate.getDay()]}, ${tdate.getDate()} ${BLN[tdate.getMonth()]} ${tdate.getFullYear()}` : 'Tarikh belum ditetapkan';
   const am = k.bahagianAm || 0, pic = k.bahagianPic || 0, splitTot = Math.max(1, am + pic);
+  const fmtD = t => { if (!/^\d{4}-\d{2}-\d{2}$/.test(t)) return esc(t || '–'); const x = new Date(t + 'T00:00:00'); return `${x.getDate()} ${BLN[x.getMonth()]} ${x.getFullYear()}`; };
+  const btn = canPay(k) ? `<button class="btnrec" data-payopen="1">＋ Rekod bayaran</button>`
+    : k.bayaranOk === false ? '<div class="n" style="margin-top:10px;font-size:12px;color:var(--amber)">Sejarah bayaran sheet ni tak dapat dibaca sekarang. Cuba Reload.</div>' : '';
   return `<div class="kback" data-kclose="1"></div><div class="ksheet" role="dialog" aria-label="${esc(k.client)}"><div class="grab"></div>
     <div class="top"><div><h3>${esc(k.client)}</h3><div class="meta"><span class="pic"><i style="background:${PIC_COLOR[k.pic]}"></i>${esc(k.pic)}</span> · ${esc(k.status || '–')} · ${esc(k.id)}</div>
       <div class="meta">${esc(when)}${k.tempat ? ' · ' + esc(k.tempat) : ''}</div></div><button class="x" data-kclose="1" aria-label="Tutup">×</button></div>
-    <div class="card"><div class="chk">${KSTEPS.map(([, l], i) => `<div class="${st[i] ? 'on' : ''}"><b>${st[i] ? '✓' : ''}</b>${l}</div>`).join('')}</div></div>
-    <div class="card"><div class="row2">
+    ${S.payMsg ? `<div class="okmsg">${esc(S.payMsg)}</div>` : ''}
+    <div class="card"><div class="bigpay"><div class="k" style="font-size:12px;color:var(--muted)">Status bayaran</div>${payPill(k, true)}</div>
+      <div class="row2" style="margin-top:12px">
       <div class="kpi"><div class="k">Harga</div><div class="v">${rm(k.harga)}</div></div>
       <div class="kpi"><div class="k">Baki client</div><div class="v ${k.baki > 0.5 ? 'a' : 'g'}">${k.baki > 0.5 ? rm(k.baki) : 'Lunas'}</div></div></div>
-      <div class="paybar"><i style="width:${paidPct}%"></i></div><div class="n" style="font-size:12px;color:var(--muted)">Dah bayar ${rm(k.dahBayar)}${k.harga ? ' daripada ' + rm(k.harga) : ''}</div></div>
+      <div class="paybar"><i style="width:${paidPct}%"></i></div><div class="n" style="font-size:12px;color:var(--muted)">Dah bayar ${rm(k.dahBayar)}${k.harga ? ' daripada ' + rm(k.harga) : ''}</div>
+      ${btn}</div>
+    <div class="card"><div class="chk">${KSTEPS.map(([, l], i) => `<div class="${st[i] ? 'on' : ''}"><b>${st[i] ? '✓' : ''}</b>${l}</div>`).join('')}</div></div>
+    <div class="h2"><h2>Sejarah bayaran</h2><span>${hist.length} rekod</span></div>
+    <div class="card hist">${hist.map(x => `<div class="kline"><span>${fmtD(x.tarikh)} · ${esc(x.jenis || 'Bayaran')}${x.nota ? `<em>${esc(x.nota)}</em>` : ''}</span><b>${rm(x.amaun)}</b></div>`).join('') || '<div class="empty">Belum ada bayaran direkod.</div>'}</div>
     <div class="h2"><h2>Kos</h2><span>${rm(k.kos)}</span></div>
     <div class="card">${kos.map(x => `<div class="kline"><span>${esc(x.jenis)}${x.kepada ? `<em>${esc(x.kepada)}</em>` : ''}</span><b>${rm(x.amaun)}</b></div>`).join('') || '<div class="empty">Belum ada kos direkod.</div>'}
       ${kos.length ? `<div class="kline tot"><span>Jumlah kos</span><span>${rm(k.kos)}</span></div>` : ''}</div>
@@ -450,6 +505,69 @@ function klienSheet(d) {
       <div class="kline"><span>Upah kau dalam kos</span><b>${rm(k.upahAm || 0)}</b></div>
       <div class="kline tot"><span>Income kau dari klien ni</span><span class="paid">${rm(am + (k.upahAm || 0))}</span></div></div>
   </div>`;
+}
+/* ---------- rekod bayaran ---------- */
+const PAY_JENIS = ['Deposit', 'Baki', 'Penuh', 'Lain'];
+const PAY_CARA = ['Maybank', 'CIMB', 'Tunai', 'Lain'];
+const todayIso = () => { const t = new Date(); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); };
+function payOpen(k) {
+  S.pay = { key: S.klien, amaun: '', jenis: k.dahBayar > 0.5 ? 'Baki' : 'Deposit', tarikh: todayIso(), cara: 'Maybank', rujukan: '', err: '', busy: false };
+  S.payMsg = '';
+}
+function paySheet(k) {
+  const f = S.pay, sheetName = k.pic === 'Direct Am' ? 'Coaching Direct Am' : 'Coaching ' + k.pic;
+  const quick = [[k.baki, 'Baki penuh ' + rm(k.baki)], [500, 'RM500'], [1000, 'RM1,000']].filter(q => q[0] > 0 && q[0] <= k.baki + 0.5);
+  const amt = Number(String(f.amaun).replace(/,/g, ''));
+  return `<div class="kback" data-payclose="1"></div><div class="ksheet" role="dialog" aria-label="Rekod bayaran"><div class="grab"></div>
+    <div class="top"><div><h3>Rekod bayaran</h3><div class="meta">${esc(k.client)} · ${esc(k.pic)} · baki ${rm(k.baki)}</div></div><button class="x" data-payclose="1" aria-label="Tutup">×</button></div>
+    <div class="fld"><label for="pamt">Jumlah</label><div class="inp big"><small>RM</small><input id="pamt" data-pf="amaun" inputmode="decimal" autocomplete="off" placeholder="0" value="${esc(f.amaun)}"></div>
+      <div class="quick">${quick.map(q => `<button class="${Math.abs(amt - q[0]) < 0.01 ? 'on' : ''}" data-pq="${q[0]}">${q[1]}</button>`).join('')}</div></div>
+    <div class="fld"><label>Jenis</label><div class="seg" style="margin:0">${PAY_JENIS.map(j => `<button class="${f.jenis === j ? 'on' : ''}" data-pj="${j}">${j}</button>`).join('')}</div></div>
+    <div class="fld"><label for="pdate">Tarikh terima</label><div class="inp"><input id="pdate" type="date" data-pf="tarikh" max="${todayIso()}" value="${esc(f.tarikh)}"></div></div>
+    <div class="fld"><label>Cara / bank</label><div class="quick" style="margin-top:0">${PAY_CARA.map(c => `<button class="${f.cara === c ? 'on' : ''}" data-pc="${c}">${c}</button>`).join('')}</div></div>
+    <div class="fld"><label for="pref">Rujukan / no. invois (pilihan)</label><div class="inp"><input id="pref" data-pf="rujukan" maxlength="40" autocomplete="off" placeholder="contoh INV000071" value="${esc(f.rujukan)}"></div></div>
+    ${f.err ? `<div class="perr">${esc(f.err)}</div>` : ''}
+    <button class="btnrec" data-psave="1" ${f.busy ? 'disabled' : ''}>${f.busy ? 'Menyimpan…' : amt > 0 ? 'Simpan bayaran ' + rm(amt) : 'Simpan bayaran'}</button>
+    <div class="dest">Akan ditulis ke sheet <b>${esc(sheetName)}</b> → tab company <b>${esc(k.id)}</b> → <b>Bayaran client</b> (baris kosong seterusnya, maksimum 6 baris).</div>
+  </div>`;
+}
+function payValidate(k) {
+  const f = S.pay, amt = Math.round(Number(String(f.amaun).replace(/,/g, '')) * 100) / 100;
+  if (!(amt > 0)) return 'Masukkan jumlah bayaran.';
+  if (amt > k.baki + 0.5) return 'Jumlah lebih daripada baki ' + rm(k.baki) + '.';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(f.tarikh)) return 'Pilih tarikh terima.';
+  if (f.tarikh > todayIso()) return 'Tarikh terima tak boleh pada masa depan.';
+  return '';
+}
+async function paySave() {
+  const k = findKlien(S.data), f = S.pay;
+  if (!k || !f || f.busy) return;
+  const err = payValidate(k);
+  if (err) { f.err = err; render(); return; }
+  const amt = Math.round(Number(String(f.amaun).replace(/,/g, '')) * 100) / 100;
+  f.busy = true; f.err = ''; render();
+  try {
+    if (!SAMPLE) {
+      let res;
+      try {
+        res = await fetchT(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ pin: PIN, action: 'bayarKlien', pic: k.pic, id: k.id, amaun: amt, tarikh: f.tarikh, jenis: f.jenis, cara: f.cara, rujukan: f.rujukan }) });
+      } catch (e) { throw new Error('Tak dapat hubungi server. Bayaran belum disimpan.'); }
+      let j; try { j = await res.json(); } catch (e) { throw new Error('Jawapan server tak sah. Semak sheet sebelum cuba lagi.'); }
+      if (!j || j.ok !== true) throw new Error((j && j.error) || 'Bayaran tak disimpan.');
+    }
+    // kemas kini terus di skrin; data penuh dimuat semula di belakang
+    k.bayaranSenarai = (k.bayaranSenarai || []).concat([{ tarikh: f.tarikh, jenis: f.jenis, amaun: amt, nota: [f.cara, f.rujukan].filter(Boolean).join(' · ') }]);
+    k.dahBayar += amt; k.baki = Math.max(0, k.harga - k.dahBayar);
+    k.langkah = Object.assign({}, k.langkah, { invois: true, deposit: true, penuh: k.baki <= 0.5 });
+    S.pay = null; S.payMsg = 'Bayaran ' + rm(amt) + ' direkod.';
+    render();
+    if (!SAMPLE) refresh();
+  } catch (e) {
+    const m = (e && e.message) || String(e);
+    if (/PIN/.test(m)) { S.pay = null; S.klien = null; S.locked = true; S.lockMsg = m; PIN = ''; clearPin(); S.data = null; render(); return; }
+    f.busy = false; f.err = m; render();
+  }
 }
 function viewCoaching(d, m) {
   const { c } = parts(d);
@@ -582,11 +700,22 @@ function refresh(pinTry) {
 }
 document.addEventListener('click', e => {
   const v = e.target.closest('[data-view]');
-  if (v) { S.view = v.dataset.view; S.klien = null; try { localStorage.setItem(VIEW_KEY, S.view); } catch (x) {} render(); window.scrollTo(0, 0); return; }
+  if (v) { S.view = v.dataset.view; S.klien = null; S.pay = null; try { localStorage.setItem(VIEW_KEY, S.view); } catch (x) {} render(); window.scrollTo(0, 0); return; }
   const kc = e.target.closest('[data-kclose]');
-  if (kc) { S.klien = null; render(); return; }
+  if (kc) { S.klien = null; S.pay = null; S.payMsg = ''; render(); return; }
   const kr = e.target.closest('[data-klien]');
-  if (kr) { S.klien = kr.dataset.klien; render(); return; }
+  if (kr) { S.klien = kr.dataset.klien; S.pay = null; S.payMsg = ''; render(); return; }
+  const kp = e.target.closest('[data-kp]');
+  if (kp) { S.kp = kp.dataset.kp; render(); return; }
+  if (e.target.closest('[data-payopen]')) { const k = findKlien(S.data); if (canPay(k)) { payOpen(k); render(); } return; }
+  if (e.target.closest('[data-payclose]')) { if (!(S.pay && S.pay.busy)) { S.pay = null; render(); } return; }
+  const pq = e.target.closest('[data-pq]');
+  if (pq && S.pay) { const k = findKlien(S.data); S.pay.amaun = pq.dataset.pq; if (k && Math.abs(Number(pq.dataset.pq) - k.baki) < 0.01) S.pay.jenis = k.dahBayar > 0.5 ? 'Baki' : 'Penuh'; S.pay.err = ''; render(); return; }
+  const pj = e.target.closest('[data-pj]');
+  if (pj && S.pay) { S.pay.jenis = pj.dataset.pj; render(); return; }
+  const pc = e.target.closest('[data-pc]');
+  if (pc && S.pay) { S.pay.cara = pc.dataset.pc; render(); return; }
+  if (e.target.closest('[data-psave]')) { paySave(); return; }
   const kf = e.target.closest('[data-kf]');
   if (kf) { S.kf = kf.dataset.kf; render(); return; }
   const ka = e.target.closest('[data-kall]');
@@ -597,14 +726,16 @@ document.addEventListener('click', e => {
   if (a && a.dataset.act === 'pick') { S.pick = !S.pick; render(); return; }
   if (a && a.dataset.act === 'reload' && !S.loading) refresh();
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.klien) { S.klien = null; render(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.klien && !(S.pay && S.pay.busy)) { if (S.pay) S.pay = null; else S.klien = null; render(); } });
+document.addEventListener('input', e => { const t = e.target.closest('[data-pf]'); if (t && S.pay) { S.pay[t.dataset.pf] = t.value; S.pay.err = '';
+  const b = document.querySelector('[data-psave]'); const n = Number(String(S.pay.amaun).replace(/,/g, '')); if (b && t.dataset.pf === 'amaun') b.textContent = n > 0 ? 'Simpan bayaran ' + rm(n) : 'Simpan bayaran'; } });
 document.addEventListener('submit', e => {
   if (e.target.id !== 'pinform') return;
   e.preventDefault();
   const v = (document.getElementById('pin').value || '').trim();
   if (v) refresh(v);
 });
-document.addEventListener('visibilitychange', () => { if (!document.hidden && !S.locked && !SAMPLE && S.data && Date.now() - new Date(S.data.readAt).getTime() > 120000) refresh(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !S.locked && !SAMPLE && S.data && !S.pay && Date.now() - new Date(S.data.readAt).getTime() > 120000) refresh(); });
 
 if (SAMPLE) { S.data = SAMPLE; render(); }
 else if (!PIN) { S.locked = true; render(); }

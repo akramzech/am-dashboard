@@ -130,6 +130,50 @@ button.col{font:inherit;color:inherit}
 .nav button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;color:#9C9890;padding:4px 0}
 .nav svg{width:23px;height:23px;fill:none;stroke:#C9C4BC;stroke-width:1.7}
 .nav button.on{color:var(--yellow)} .nav button.on svg{stroke:var(--yellow)}
+/* semua klien */
+.kchips{display:flex;gap:8px;overflow-x:auto;margin:0 0 10px;padding-bottom:2px}
+.kchip{flex:none;height:34px;padding:0 13px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:12.5px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+.kchip.on{background:var(--ink);color:#F2EEE8;border-color:var(--ink)}
+.kchip small{font-weight:500;opacity:.6}
+.krow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 0;border-top:1px solid var(--line)}
+.krow:first-child{border-top:0}
+.krow .d{width:46px;height:50px;border-radius:14px;background:#F0EDE6;display:grid;place-items:center;text-align:center;font-size:10px;color:var(--muted);line-height:1.15;flex:none}
+.krow .d b{display:block;font-size:17px;color:var(--ink)}
+.krow .mid{flex:1;min-width:0}
+.krow .nm{font-size:14px;font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.krow .sub{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:2px}
+.steps{display:flex;gap:3px;margin-top:7px;max-width:170px}
+.steps i{flex:1;height:5px;border-radius:9px;background:#ECE7DB}
+.steps i.on{background:var(--green)}
+.krow .amt{text-align:right;flex:none}
+.krow .amt b{display:block;font-size:13.5px;font-weight:600}
+.krow .amt span{font-size:11.5px;font-weight:600}
+.due{color:var(--amber)} .paid{color:var(--green-t)} .nil{color:var(--muted)}
+.kmore{display:block;width:100%;text-align:center;font-size:12.5px;color:var(--muted);padding:10px 0 2px;border-top:1px solid var(--line);margin-top:4px}
+.pic{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:var(--text)}
+.pic i{width:7px;height:7px;border-radius:50%}
+/* klien detail sheet */
+.kback{position:fixed;inset:0;background:rgba(14,14,16,.38);z-index:20}
+.ksheet{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;max-height:88vh;overflow-y:auto;background:var(--paper);border-radius:26px 26px 0 0;z-index:21;padding:10px 18px calc(env(safe-area-inset-bottom) + 24px)}
+.ksheet .grab{width:42px;height:5px;border-radius:9px;background:#D9D3C4;margin:4px auto 12px}
+.ksheet .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ksheet h3{font-size:21px;font-weight:700;letter-spacing:-.5px;line-height:1.2}
+.ksheet .x{width:36px;height:36px;border-radius:12px;background:#ECE7DB;font-size:18px;flex:none}
+.ksheet .meta{font-size:12.5px;color:var(--muted);margin-top:4px}
+.ksheet .card{margin-top:12px}
+.paybar{height:10px;border-radius:99px;background:#F0EDE6;overflow:hidden;margin:10px 0 6px}
+.paybar i{display:block;height:100%;background:var(--green)}
+.chk{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center;font-size:10.5px;color:var(--muted)}
+.chk div b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;margin:0 auto 5px;background:#ECE7DB;color:#fff;font-size:13px}
+.chk div.on b{background:var(--green)}
+.chk div.on{color:var(--text)}
+.kline{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:7px 0;border-top:1px solid var(--line)}
+.kline:first-child{border-top:0}
+.kline span em{font-style:normal;color:var(--muted);font-size:11.5px;margin-left:6px}
+.kline.tot{font-weight:700}
+.split{display:flex;height:12px;border-radius:99px;overflow:hidden;margin:10px 0 8px;background:#F0EDE6}
+.split i{display:block;height:100%}
+@media(min-width:768px){.ksheet{left:auto;right:0;top:0;bottom:0;transform:none;max-height:none;height:100vh;width:440px;max-width:440px;border-radius:26px 0 0 26px;padding:24px 24px 32px}.ksheet .grab{display:none}}
 /* login */
 .login{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;justify-content:center;padding:28px 24px max(32px,env(safe-area-inset-bottom));background:#15091d;color:#fff;overflow:hidden}
 .login-art{position:absolute;z-index:-2;inset:0;background:#15091d url(assets/login-sunset.jpg) center top/cover no-repeat}
@@ -187,9 +231,9 @@ const PIN_KEY = 'am_pin_v1', CACHE_KEY = 'am_cache_v1', VIEW_KEY = 'am_view_v1';
 const SAMPLE = window.AM_SAMPLE || null;
 const BLN = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
 const HARI = ['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'];
-const S = { data: null, view: 'utama', mon: '', pick: false, loading: false, err: '', locked: false, lockMsg: '' };
+const S = { data: null, view: 'utama', mon: '', pick: false, kf: 'semua', kAll: false, klien: null, loading: false, err: '', locked: false, lockMsg: '' };
 try { S.view = localStorage.getItem(VIEW_KEY) || 'utama'; } catch (e) {}
-const QS = new URLSearchParams(location.search); if (QS.get('v')) S.view = QS.get('v'); if (QS.get('m')) S.mon = QS.get('m'); if (QS.get('pick')) S.pick = true;
+const QS = new URLSearchParams(location.search); if (QS.get('v')) S.view = QS.get('v'); if (QS.get('m')) S.mon = QS.get('m'); if (QS.get('pick')) S.pick = true; if (QS.get('k')) S.klien = QS.get('k'); if (QS.get('kall')) S.kAll = true;
 
 const $app = document.getElementById('app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -337,6 +381,76 @@ function viewProduk(d, m) {
   <div class="blk"><div class="h2"><h2>Ikut bulan</h2><span>sejak ${monLabel(monList(d)[0])}</span></div>
   <div class="card">${monthBars(d, m, ym => ({ total: prodOf(p, ym) }), false)}</div></div></div>`;
 }
+/* ---------- semua klien ---------- */
+const PIC_COLOR = { 'Direct Am': 'var(--direct)', 'Amsyar PIC': 'var(--amsyar)', 'Aqmal PIC': 'var(--purple)' };
+const PIC_SHORT = { 'Direct Am': 'Direct', 'Amsyar PIC': 'Amsyar', 'Aqmal PIC': 'Aqmal' };
+const KSTEPS = [['invois', 'Invois'], ['deposit', 'Deposit'], ['zoom', 'Zoom'], ['penuh', 'Bayar penuh'], ['training', 'Training']];
+const hidden_ = k => k.status === 'Batal' || k.status === 'Prospek';
+function kSteps(k) {
+  const s = k.langkah || {};
+  return KSTEPS.map(([key]) => !!s[key]);
+}
+function kDate(t) {
+  if (!t) return '<div class="d">–<b>?</b></div>';
+  const dt = new Date(t + 'T00:00:00');
+  return `<div class="d">${BLN[dt.getMonth()]}<b>${dt.getDate()}</b></div>`;
+}
+function kAmt(k) {
+  if (k.status === 'Batal' || k.status === 'Prospek') return '<span class="nil">' + esc(k.status) + '</span>';
+  if (k.baki > 0.5) return `<span class="due">baki ${rm(k.baki)}</span>`;
+  if (k.harga > 0) return '<span class="paid">Lunas</span>';
+  return '<span class="nil">–</span>';
+}
+function klienCard(c) {
+  const all = (c && c.klien) || null;
+  if (!all) return '<div class="card empty">Senarai klien belum ada dalam data server.</div>';
+  const pics = ['Direct Am', 'Amsyar PIC', 'Aqmal PIC'];
+  const vis = all.filter(k => S.kAll || !hidden_(k));
+  const list = vis.filter(k => S.kf === 'semua' || k.pic === S.kf)
+    .slice().sort((a, b) => String(b.tarikh || '9999').localeCompare(String(a.tarikh || '9999')));
+  const hid = all.filter(hidden_).length;
+  const chip = (key, label, n) => `<button class="kchip ${S.kf === key ? 'on' : ''}" data-kf="${esc(key)}">${key !== 'semua' ? `<i class="dot" style="margin:0;background:${PIC_COLOR[key]}"></i>` : ''}${label} <small>${n}</small></button>`;
+  const chips = `<div class="kchips">${chip('semua', 'Semua', vis.length)}${pics.map(p => chip(p, PIC_SHORT[p], vis.filter(k => k.pic === p).length)).join('')}</div>`;
+  const rows = list.map(k => {
+    const st = kSteps(k);
+    return `<button class="krow" data-klien="${esc(k.id + '|' + k.pic)}">${kDate(k.tarikh)}
+      <div class="mid"><span class="nm">${esc(k.client)}</span>
+        <span class="sub"><span class="pic"><i style="background:${PIC_COLOR[k.pic]}"></i>${esc(PIC_SHORT[k.pic] || k.pic)}</span>· ${esc(k.status || '–')}</span>
+        ${hidden_(k) ? '' : `<div class="steps">${st.map(x => `<i class="${x ? 'on' : ''}"></i>`).join('')}</div>`}</div>
+      <div class="amt"><b>${rm(k.harga)}</b>${kAmt(k)}</div></button>`;
+  }).join('') || '<div class="empty">Tiada klien untuk pilihan ni.</div>';
+  const more = hid ? `<button class="kmore" data-kall="1">${S.kAll ? 'Sembunyi prospek & batal' : `Tunjuk prospek & batal (${hid})`}</button>` : '';
+  return `${chips}<div class="card">${rows}${more}</div>`;
+}
+function klienSheet(d) {
+  const c = d && d.coaching && !d.coaching.error ? d.coaching : null;
+  const k = c && (c.klien || []).find(x => (x.id + '|' + x.pic) === S.klien);
+  if (!k) return '';
+  const st = kSteps(k);
+  const paidPct = k.harga > 0 ? Math.min(100, k.dahBayar / k.harga * 100) : 0;
+  const kos = (k.kosSenarai || []).slice().sort((a, b) => b.amaun - a.amaun);
+  const tdate = k.tarikh ? new Date(k.tarikh + 'T00:00:00') : null;
+  const when = tdate ? `${HARI[tdate.getDay()]}, ${tdate.getDate()} ${BLN[tdate.getMonth()]} ${tdate.getFullYear()}` : 'Tarikh belum ditetapkan';
+  const am = k.bahagianAm || 0, pic = k.bahagianPic || 0, splitTot = Math.max(1, am + pic);
+  return `<div class="kback" data-kclose="1"></div><div class="ksheet" role="dialog" aria-label="${esc(k.client)}"><div class="grab"></div>
+    <div class="top"><div><h3>${esc(k.client)}</h3><div class="meta"><span class="pic"><i style="background:${PIC_COLOR[k.pic]}"></i>${esc(k.pic)}</span> · ${esc(k.status || '–')} · ${esc(k.id)}</div>
+      <div class="meta">${esc(when)}${k.tempat ? ' · ' + esc(k.tempat) : ''}</div></div><button class="x" data-kclose="1" aria-label="Tutup">×</button></div>
+    <div class="card"><div class="chk">${KSTEPS.map(([, l], i) => `<div class="${st[i] ? 'on' : ''}"><b>${st[i] ? '✓' : ''}</b>${l}</div>`).join('')}</div></div>
+    <div class="card"><div class="row2">
+      <div class="kpi"><div class="k">Harga</div><div class="v">${rm(k.harga)}</div></div>
+      <div class="kpi"><div class="k">Baki client</div><div class="v ${k.baki > 0.5 ? 'a' : 'g'}">${k.baki > 0.5 ? rm(k.baki) : 'Lunas'}</div></div></div>
+      <div class="paybar"><i style="width:${paidPct}%"></i></div><div class="n" style="font-size:12px;color:var(--muted)">Dah bayar ${rm(k.dahBayar)}${k.harga ? ' daripada ' + rm(k.harga) : ''}</div></div>
+    <div class="h2"><h2>Kos</h2><span>${rm(k.kos)}</span></div>
+    <div class="card">${kos.map(x => `<div class="kline"><span>${esc(x.jenis)}${x.kepada ? `<em>${esc(x.kepada)}</em>` : ''}</span><b>${rm(x.amaun)}</b></div>`).join('') || '<div class="empty">Belum ada kos direkod.</div>'}
+      ${kos.length ? `<div class="kline tot"><span>Jumlah kos</span><span>${rm(k.kos)}</span></div>` : ''}</div>
+    <div class="h2"><h2>Untung</h2><span>${rm(k.untung)}</span></div>
+    <div class="card"><div class="split"><i style="width:${am / splitTot * 100}%;background:var(--ink)"></i><i style="width:${pic / splitTot * 100}%;background:${PIC_COLOR[k.pic]}"></i></div>
+      <div class="kline"><span><i class="dot" style="background:var(--ink)"></i>Bahagian kau</span><b>${rm(am)}</b></div>
+      ${k.pic !== 'Direct Am' ? `<div class="kline"><span><i class="dot" style="background:${PIC_COLOR[k.pic]}"></i>Bahagian ${esc(PIC_SHORT[k.pic])} (PIC)</span><b>${rm(pic)}</b></div>` : ''}
+      <div class="kline"><span>Upah kau dalam kos</span><b>${rm(k.upahAm || 0)}</b></div>
+      <div class="kline tot"><span>Income kau dari klien ni</span><span class="paid">${rm(am + (k.upahAm || 0))}</span></div></div>
+  </div>`;
+}
 function viewCoaching(d, m) {
   const { c } = parts(d);
   if (!c) return '<div class="card empty">Data coaching tak dapat dibaca.</div>';
@@ -345,10 +459,8 @@ function viewCoaching(d, m) {
   <div class="blk"><div class="h2"><h2>Income coaching ikut bulan</h2></div>
   <div class="card">${monthBars(d, m, ym => { const x = coachOf(c, ym); return { total: x.income, parts: x.sumber.map(s => s.income) }; }, true)}
     <div class="note"><i class="dot" style="background:var(--direct)"></i>Direct &nbsp; <i class="dot" style="background:var(--amsyar)"></i>Amsyar PIC &nbsp; <i class="dot" style="background:var(--purple)"></i>Aqmal PIC</div></div></div></div>
-  <div class="grid g3"><div class="blk"><div class="h2"><h2>Training</h2><span>${monLabel(m)}</span></div>${trainCard(c, m)}</div>
-  <div class="blk"><div class="h2"><h2>Baki client</h2><span>sekarang · ${rm(c.bakiClient)}</span></div>
-  <div class="card list">${(c.bakiClientSenarai || []).map(b => `<div class="it"><span>${esc(b.client)}</span><b>${rm(b.baki)}</b></div>`).join('') || '<div class="empty">Semua client dah bayar.</div>'}</div></div>
-  <div class="blk"><div class="h2"><h2>Bayaran team</h2><span>sekarang · ${rm(c.perluBayarTeam)}</span></div>
+  <div class="h2"><h2>Semua klien</h2><span>tekan untuk butiran</span></div>${klienCard(c)}
+  <div><div class="blk"><div class="h2"><h2>Bayaran team</h2><span>sekarang · ${rm(c.perluBayarTeam)}</span></div>
   <div class="card list">${(c.bayarTeam || []).map(t => `<div class="it"><span>${esc(t.nama)}</span><b>${t.baki > 0.5 ? rm(t.baki) : 'Selesai'}</b></div>`).join('')}</div></div></div>`;
 }
 const FST = { 'Lunas': 'ok', 'Sebahagian': 'due', 'Belum bayar': 'due', 'Lebih bayar': 'due' };
@@ -428,7 +540,7 @@ function render() {
       ${d ? '<p class="note" style="margin-top:18px;text-align:center">Dikemas kini ' + new Date(d.readAt).toLocaleString('ms-MY', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' }) + '</p>' : ''}
     </div>
     <nav class="nav">${[['utama', 'Utama', I.home], ['produk', 'Produk', I.produk], ['coaching', 'Coaching', I.coach], ['fighter', 'Fighter', I.team], ['jadual', 'Jadual', I.cal]]
-      .map(n => `<button class="${S.view === n[0] ? 'on' : ''}" data-view="${n[0]}">${n[2]}${n[1]}</button>`).join('')}</nav></div>`;
+      .map(n => `<button class="${S.view === n[0] ? 'on' : ''}" data-view="${n[0]}">${n[2]}${n[1]}</button>`).join('')}</nav></div>${d && S.view === 'coaching' && S.klien ? klienSheet(d) : ''}`;
 }
 function loginView() {
   return `<div class="login"><div class="login-art" aria-hidden="true"></div><div class="login-content"><h1>Am dashboard</h1>
@@ -470,13 +582,22 @@ function refresh(pinTry) {
 }
 document.addEventListener('click', e => {
   const v = e.target.closest('[data-view]');
-  if (v) { S.view = v.dataset.view; try { localStorage.setItem(VIEW_KEY, S.view); } catch (x) {} render(); window.scrollTo(0, 0); return; }
+  if (v) { S.view = v.dataset.view; S.klien = null; try { localStorage.setItem(VIEW_KEY, S.view); } catch (x) {} render(); window.scrollTo(0, 0); return; }
+  const kc = e.target.closest('[data-kclose]');
+  if (kc) { S.klien = null; render(); return; }
+  const kr = e.target.closest('[data-klien]');
+  if (kr) { S.klien = kr.dataset.klien; render(); return; }
+  const kf = e.target.closest('[data-kf]');
+  if (kf) { S.kf = kf.dataset.kf; render(); return; }
+  const ka = e.target.closest('[data-kall]');
+  if (ka) { S.kAll = !S.kAll; render(); return; }
   const mo = e.target.closest('[data-mon]');
   if (mo) { S.mon = mo.dataset.mon; S.pick = false; render(); return; }
   const a = e.target.closest('[data-act]');
   if (a && a.dataset.act === 'pick') { S.pick = !S.pick; render(); return; }
   if (a && a.dataset.act === 'reload' && !S.loading) refresh();
 });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.klien) { S.klien = null; render(); } });
 document.addEventListener('submit', e => {
   if (e.target.id !== 'pinform') return;
   e.preventDefault();

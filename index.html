@@ -309,6 +309,7 @@ function selMon(d) { const ms = monList(d); return ms.indexOf(S.mon) >= 0 ? S.mo
 function prevMon(ym) { let [y, m] = String(ym).split('-').map(Number); m--; if (!m) { m = 12; y--; } return y + '-' + String(m).padStart(2, '0'); }
 function monName(d, m) { return m === d.month ? 'bulan ni' : monLabel(m); }
 function prodOf(p, ym) { const r = p && (p.ikutBulan || []).find(x => x.bulan === ym); return r ? r.income : 0; }
+function prodSale(p, ym) { const r = p && (p.ikutBulan || []).find(x => x.bulan === ym); return r ? Number(r.sales) || 0 : 0; }
 const SUMBER = ['Direct Am', 'Amsyar PIC', 'Aqmal PIC'];
 function coachOf(c, ym) {
   const r = c && (c.ikutBulan || []).find(x => x.bulan === ym);
@@ -336,6 +337,16 @@ function hero(d, p, c, m) {
     <div class="stack"><i style="width:${prod / tot * 100}%;background:var(--yellow)"></i><i style="width:${coach / tot * 100}%;background:#F2EEE8"></i></div>
     <div class="legend"><div><span><i class="dot" style="background:var(--yellow)"></i>Produk digital</span><b>${p ? rm(prod) : '–'}</b></div>
     <div><span><i class="dot" style="background:#F2EEE8"></i>Coaching</span><b>${c ? rm(coach) : '–'}</b></div></div>${delta}${future}</div>`;
+}
+function saleCard(p, c, m) {
+  const ps = prodSale(p, m), cs = c ? coachOf(c, m).sales : 0, tot = ps + cs, max = Math.max(1, ps, cs);
+  const row = (name, v, col, sub, ok) => `<div class="bar"><div class="t"><span>${name}</span><b>${ok ? rm(v) : '–'}</b></div>
+    <div class="track"><i style="width:${v / max * 100}%;background:${col}"></i></div>
+    <div class="t" style="margin:6px 0 0;font-size:12px;color:var(--muted)"><span>${sub}</span></div></div>`;
+  return `<div class="card"><div class="kpi"><div class="k">Total sale · ${monLabel(m)}</div><div class="v">${rm(tot)}</div>
+    <div class="n">jualan kasar produk digital + coaching</div></div>
+    <div class="bars" style="margin-top:14px">${row('Produk digital', ps, 'var(--yellow)', 'Untung ' + rm(prodOf(p, m)) + ' · sales HQ + fighter', !!p)}
+    ${row('Coaching', cs, 'var(--ink)', 'Untung ' + rm(c ? coachOf(c, m).untung : 0) + ' · income kau ' + rm(c ? coachOf(c, m).income : 0), !!c)}</div></div>`;
 }
 function coachCard(c, m) {
   if (!c) return '<div class="card empty">Data coaching tak dapat dibaca.</div>';
@@ -398,7 +409,8 @@ function viewUtama(d, m) {
     ? `<div class="h2"><h2>Jadual training</h2><span>14 hari</span></div>${d.jadual && d.jadual.error ? '<div class="card empty">' + esc(d.jadual.error) + '</div>' : stripAndList(j, 3)}`
     : `<div class="h2"><h2>Training</h2><span>${monLabel(m)}</span></div>${trainCard(c, m)}`;
   return `<div class="grid">${hero(d, p, c, m)}
-  <div class="blk"><div class="h2"><h2>Coaching</h2><span>${monLabel(m)}</span></div>${coachCard(c, m)}</div></div>${jadual}`;
+  <div class="blk"><div class="h2"><h2>Sale</h2><span>${monLabel(m)}</span></div>${saleCard(p, c, m)}
+  <div class="h2"><h2>Coaching</h2><span>${monLabel(m)}</span></div>${coachCard(c, m)}</div></div>${jadual}`;
 }
 function viewProduk(d, m) {
   const { p } = parts(d);
@@ -406,7 +418,8 @@ function viewProduk(d, m) {
   const v = prodOf(p, m), pm = prevMon(m), hasPrev = monList(d).indexOf(pm) >= 0, diff = v - prodOf(p, pm);
   return `<div class="grid"><div class="card"><div class="kpi"><div class="k">Income produk digital · ${monLabel(m)}</div>
     <div class="v g" style="font-size:34px">${rm(v)}</div><div class="n">untung bersih HQ${m === d.month && p.hingga ? ' · data hingga ' + esc(p.hingga) : ''}</div>
-    ${hasPrev ? `<div class="n" style="margin-top:6px">${diff >= 0 ? '▲' : '▼'} ${rm(Math.abs(diff))} berbanding ${monLabel(pm)}</div>` : ''}</div></div>
+    ${hasPrev ? `<div class="n" style="margin-top:6px">${diff >= 0 ? '▲' : '▼'} ${rm(Math.abs(diff))} berbanding ${monLabel(pm)}</div>` : ''}
+    <div class="row2" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)"><div class="kpi"><div class="k">Sale produk digital</div><div class="v">${rm(prodSale(p, m))}</div><div class="n">sales HQ + fighter</div></div></div></div></div>
   <div class="blk"><div class="h2"><h2>Ikut bulan</h2><span>sejak ${monLabel(monList(d)[0])}</span></div>
   <div class="card">${monthBars(d, m, ym => ({ total: prodOf(p, ym) }), false)}</div></div></div>`;
 }
